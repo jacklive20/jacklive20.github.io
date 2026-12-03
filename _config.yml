@@ -102,6 +102,8 @@ theme: butterfly
 # Deployment
 ## Docs: https://hexo.io/docs/one-command-deployment
 deploy:
-  type: git
-  repo: https://github.com/jacklive20/jacklive20.github.io.git
-  branch: gh-pages
+  type: ''
+  # use configs below when using hexo-deployer-git
+  # type: git
+  # repo: https://github.com/jacklive20/jacklive20.github.io.git
+  # branch: gh-pages
