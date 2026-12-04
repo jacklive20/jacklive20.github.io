@@ -10,7 +10,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           submodules: true # 主题是通过Submodule引入，Github Actions 默认的 checkout 步骤不会拉取子模块内容，导致主题文件缺失，Hexo 无法渲染页面
-          fetch-depth: 0
+          fetch-depth: 1
       - name: Use Node.js 22
         uses: actions/setup-node@v4
         with:
