@@ -3,7 +3,7 @@ title: LLM重要参数：温度和Top-p
 date: 2026-12-01
 updated: 2026-12-01
 categories:
-  - 其他
+  - AI
 ---
 # 大模型生成输出的过程
 - 生成分数：根据模型函数由输入计算出每个词的原始分数（logits），分数越大，表示可能性越大
@@ -34,4 +34,7 @@ categories:
 | 输出稳定 | Top-p | 调低 | 去掉更多长尾词 | 确定性任务（数学题等） |
 | 输出多样（不稳定） | Temperature | 调高 | 缩小词概率差距 | 创意发散任务（写小说等） |
 | 输出多样（不稳定） | Top-p | 调高 | 留下更多长尾词 | 创意发散任务（写小说等） |
+
+# 参考
+- [Temperature & Top-p：掌控大模型的创造力开关](https://www.bilibili.com/video/BV1taSFBNEG4/?share_source=copy_web&vd_source=07265b72c55f94099e1cb8f0dbc99768)
 
