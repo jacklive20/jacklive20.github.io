@@ -1,5 +1,7 @@
 ---
 title: Hello World
 date: 2026-11-03
+categories:
+  - 其他
 ---
 Welcome to Chen's Blog! This is my first post. I will update some other articles soon. Hope you have fun here!
