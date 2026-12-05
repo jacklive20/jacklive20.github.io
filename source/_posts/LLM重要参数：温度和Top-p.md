@@ -2,6 +2,7 @@
 title: LLM重要参数：温度和Top-p
 date: 2026-12-01
 updated: 2026-12-01
+mathjax: true
 categories:
   - AI
 ---
@@ -13,7 +14,10 @@ categories:
 - 加权采样：用随机数选定最终输出的词（Top-p影响）
 
 # Temperature（温度）
-- 概率的确定适用softmax函数，其中T是温度，zi是第i个词的分数（logits）：\(\text{Softmax}(z_i) = \frac{e^{z_i/T}}{\sum_{j=1}^{K} e^{z_j/T}}\)
+- 概率的确定适用softmax函数，其中T是温度，zi是第i个词的分数（logits）：
+
+  $$\text{Softmax}(z_i) = \frac{e^{z_i/T}}{\sum_{j=1}^{K} e^{z_j/T}}$$
+
 - 较低温度不等于严格确定性
 - 某些模型模式会忽略 temperature
 - 可能存在其他影响输出的因素
