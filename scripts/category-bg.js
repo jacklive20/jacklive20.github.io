@@ -10,8 +10,8 @@ const CONF = {
     cover: '/img/category/AI-cover.jpg', // 首页/归档/侧栏卡片缩略图
     top_img: '/img/category/AI.jpg'    // 文章详情页顶部大背景
   },
-//   '后端': '/images/category/backend.jpg',
-//   '生活随笔': { cover: '/images/category/life.jpg' }
+  '后端': '/img/category/coding.jpg',
+  '其他': '/img/category/tea.jpg'
 }
 
 function normalize(v) {

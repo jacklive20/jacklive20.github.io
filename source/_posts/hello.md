@@ -3,7 +3,7 @@ title: Hello World
 date: 2026-11-03
 updated: 2026-11-04
 categories:
-    - 其他
+    - 置顶
 sticky: 100 # 置顶（数字越大，文章的优先级越高）
 tags:
     - 置顶

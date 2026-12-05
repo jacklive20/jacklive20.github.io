@@ -3,7 +3,7 @@ title: Dubbo两个重要的注解
 date: 2026-11-20
 updated: 2026-11-20
 categories:
-  - 后端开发
+  - 后端
 ---
 
 Dubbo是一个高性能RPC服务开发框架‌，它涉及到两个十分关键的注解：@DubboReference和@DubboService，他们是如何起到作用的？下面来浅析一下。
