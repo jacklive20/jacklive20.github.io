@@ -2,7 +2,7 @@
 // 分类 → 图片。简写（字符串）= 封面和顶部同图；对象形式可分别指定
 const CONF = {
   'AI': {
-    cover: '/img/category/AI.jpg',   // 首页/归档/侧栏卡片缩略图
+    cover: '/img/category/AI-cover.jpg', // 首页/归档/侧栏卡片缩略图
     top_img: '/img/category/AI.jpg'    // 文章详情页顶部大背景
   },
 //   '后端': '/images/category/backend.jpg',
@@ -13,23 +13,48 @@ function normalize(v) {
   return typeof v === 'string' ? { cover: v, top_img: v } : v
 }
 
-hexo.extend.filter.register('before_generate', () => {
-  hexo.locals.get('posts').forEach(post => {
-    if (!post.categories) return
+const Post = hexo.model('Post')
+const createPost = Post.new
+const imageFields = ['cover', 'top_img', 'cover_type']
 
-    // 多级分类时取最末一级（最具体）的分类名
-    const names = post.categories.toArray().map(c => c.name)
-    const hit = names.slice().reverse().find(name => CONF[name])
-    if (!hit) return
+Post.new = function (data) {
+  const post = createPost.call(this, data)
+  const names = post.categories.toArray().map(category => category.name)
+  const hit = names.reverse().find(name => Object.hasOwn(CONF, name))
+  if (!hit) return post
 
-    const conf = normalize(CONF[hit])
+  const conf = normalize(CONF[hit])
+  for (const field of ['cover', 'top_img']) {
+    if (!conf[field] || (post[field] != null && post[field] !== '')) continue
 
-    // 只填空值，不覆盖文章里已手写的 top_img/cover，也不会动 top_img: false
-    if (conf.top_img && (post.top_img == null || post.top_img === '')) {
-      post.top_img = conf.top_img
+    // 每次查询都应用分类默认值，Hexo 序列化文档时会跳过这些属性。
+    Object.defineProperty(post, field, {
+      configurable: true,
+      enumerable: false,
+      writable: true,
+      value: conf[field]
+    })
+    if (field === 'cover') {
+      Object.defineProperty(post, 'cover_type', {
+        configurable: true,
+        enumerable: false,
+        writable: true,
+        value: 'img'
+      })
     }
-    if (conf.cover && (post.cover == null || post.cover === '')) {
-      post.cover = conf.cover
-    }
-  })
+  }
+
+  return post
+}
+
+hexo.extend.filter.register('template_locals', locals => {
+  const { page } = locals
+  if (!page.__post) return
+
+  // Hexo 通过对象展开创建 page，需补回分类默认图片。
+  const post = Post.findById(page._id)
+  if (!post) return
+  for (const field of imageFields) {
+    if (page[field] == null && post[field] != null) page[field] = post[field]
+  }
 })
