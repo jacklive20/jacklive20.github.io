@@ -7,4 +7,5 @@ public/
 .deploy*/
 _multiconfig.yml
 CLAUDE.md
+AGENTS.md
 .claude/
