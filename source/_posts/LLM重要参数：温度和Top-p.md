@@ -5,6 +5,7 @@ updated: 2026-12-01
 mathjax: true
 categories:
   - AI
+description: 简要分析LLM两大参数（温度和Top-p）影响LLM输出的原理
 ---
 温度和Top-p都是决定大模型输出效果的重要参数，下文主要记录这两个参数起作用的简要原理。
 

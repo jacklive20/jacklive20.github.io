@@ -4,6 +4,7 @@ date: 2026-11-20
 updated: 2026-11-20
 categories:
   - 后端
+description: 从源码分析@DubboReference和@DubboService的原理，理解RPC框架发挥作用的过程
 ---
 
 Dubbo是一个高性能RPC服务开发框架‌，它涉及到两个十分关键的注解：@DubboReference和@DubboService，他们是如何起到作用的？下面来浅析一下。
