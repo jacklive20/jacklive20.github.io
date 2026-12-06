@@ -155,7 +155,7 @@ DubboBeanUtils.registerPlaceholderConfigurerBeanIfNotExists(beanFactory, registr
 | ⑤ 发布 DubboConfigInitEvent | 触发早期配置初始化监听器 | 通知相关组件做后续初始化 |
 
   - beanDefintion注册后，在beanFactory的beanDefinitionMap中可以见到类似这样一个条目
-![alt text](../img/posts/Dubbo两个重要的注解/image.png)
+![Dubbo ReferenceBean 在 beanDefinitionMap 中的注册条目](image.png)
 
   - DubboConfigInitEvent的监听方
     - DubboConfigApplicationListener

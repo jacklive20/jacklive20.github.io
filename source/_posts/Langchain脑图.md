@@ -9,7 +9,7 @@ Langchain是一个Python语言编写的LLM应用程序框架，在Agent应用开
 
 
 
-![Langchain脑图](../img/posts/Langchain脑图/Langchain脑图.png)
+![Langchain脑图](Langchain脑图.png)
 
 
 参考：[Langchain和LangGraph入门到实战](https://my.feishu.cn/wiki/EVABwhHnmiQl2JkIA1KcVioanRb)

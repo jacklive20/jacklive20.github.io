@@ -40,7 +40,10 @@ external_link:
   exclude: ''
 filename_case: 0
 render_drafts: false
-post_asset_folder: false
+post_asset_folder: true
+marked:
+  prependRoot: true # 为站内 Markdown 图片路径补上站点根路径
+  postAsset: true # 从文章同名资源目录查找相对路径引用的图片，并解析为发布路径
 relative_link: false
 future: true
 syntax_highlighter: highlight.js
