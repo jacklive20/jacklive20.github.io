@@ -14,13 +14,14 @@ categories:
 - 加权采样：用随机数选定最终输出的词（Top-p影响）
 
 # Temperature（温度）
-- 概率的确定适用softmax函数，其中T是温度，zi是第i个词的分数（logits）：
-
+- 概率的确定使用Softmax函数，其中 $T$ 是温度，$z_i$ 是第 $i$ 个词的分数（logits）：
   $$\text{Softmax}(z_i) = \frac{e^{z_i/T}}{\sum_{j=1}^{K} e^{z_j/T}}$$
-
+  - $T < 1$: 分数差异放大，高分数的词占有更高的概率
+  - $T = 1$: 维持原始分数分布，不做缩放
+  - $T > 1$: 分数差异减小，高分数的词占有的概率降低，低分数的词占有的概率上升
 - 较低温度不等于严格确定性
 - 某些模型模式会忽略 temperature
-- 可能存在其他影响输出的因素
+- 可能存在其他影响输出的因素，如下面这个Top-p
 
 # Top-p
 - 最高累加概率（Top-p）：Top Cumulative Probability
