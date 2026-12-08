@@ -96,6 +96,7 @@ LLM火热的当下，名词层出不穷，这里简要记录它们的含义，�
 * **多智能体（Multi-Agent）**：多个智能体互相协作完成更复杂的任务的程序。
 * **MCP（Model Context Protocol）**：为AI系统更方便操作外部数据源或者工具而提供的一个标准化接口或者协议，由Anthropic公司提出。
 * **A2A（Agent-to-Agent Protocol）**：用于Agent和Agent之间的通信协议，由谷歌提出。
+* **Few-shot（少样本）**：在提示词中给模型提供少量示例（一般3-5个），引导模型产出，再不改变模型参数的情况下，提高输出效果。（这里为promote engineering中的含义）
 
 
 # 硬件领域
